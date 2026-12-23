@@ -1,0 +1,29 @@
+{
+  "source": "Hand-curated example for offline review. The ordering is illustrative, not an Exa result.",
+  "searches": [
+    {
+      "scenario": "A",
+      "results": [
+        {
+          "title": "Report of the Royal Commission into the Robodebt Scheme",
+          "url": "https://robodebt.royalcommission.gov.au/publications/report",
+          "publishedDate": "2023-07-07"
+        },
+        {
+          "title": "Australia Robodebt welfare debt recovery",
+          "url": "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/robodebt-welfare-debt-recovery"
+        }
+      ]
+    },
+    {
+      "scenario": "B",
+      "results": [
+        {
+          "title": "iTutorGroup to Pay $365,000 to Settle EEOC Discriminatory Hiring Suit",
+          "url": "https://www.eeoc.gov/newsroom/itutorgroup-pay-365000-settle-eeoc-discriminatory-hiring-suit",
+          "publishedDate": "2023-09-11"
+        }
+      ]
+    }
+  ]
+}

@@ -34,6 +34,22 @@ The framework is operationalised through a reproducible 15 step annotation pipel
 
 ---
 
+## Finding follow-up evidence
+
+What happens when a new report comes out about a case already in the graph? Two records in the corpus cover Australia's Robodebt scheme. The [Royal Commission's report](https://robodebt.royalcommission.gov.au/publications/report) is a separate document about that same scheme.
+
+The optional [evidence search](src/discover_evidence.py) helps a reviewer make that distinction. It can search the web with Exa for each of the five assessment scenarios from Step 08, or replay a saved search offline. It runs separately from `run_all.py` and leaves the 150 records and published results unchanged.
+
+Try the hand-picked example from the repository root with Python 3.12. It needs no API key or extra packages.
+
+```bash
+python src/discover_evidence.py --replay examples/evidence.json --out .evidence/demo
+```
+
+Open `.evidence/demo/review.csv`. The report points to two possible links, `AIAAIC0107` and `AIAAIC0350`. The reviewer decides which records it belongs with and what the report adds. See [the review guide](docs/evidence_review.md) for live searches, matching rules and tests.
+
+---
+
 ## Data Sources
 
 | Source | Records | Description | URL |
@@ -128,12 +144,13 @@ data/ecthr/  ──┘         |                                          |
 │   ├── master_annotation_table_v01.csv
 │   └── master_annotation_table_v05.csv
 │
-├── src/                              # Pipeline scripts (steps 01-15)
+├── src/                              # Pipeline scripts and optional tools
 │   ├── 01_expand_corpus.py
 │   ├── ...
 │   ├── 13_visualise_knowledge_graph.py
 │   ├── 14_sparql_demo.py
-│   └── 15_multi_model_comparison.py
+│   ├── 15_multi_model_comparison.py
+│   └── discover_evidence.py          # Optional source review outside the pipeline
 │
 ├── schema/                           # Semantic schema definitions
 │   ├── fria_risk_schema.ttl          # Turtle format
@@ -312,11 +329,9 @@ For questions about the framework, dataset, or pipeline, please open an [issue](
 
 ## License
 
-Schema artefacts and annotated data are licensed under the [Creative Commons Attribution 4.0 International License](http://creativecommons.org/licenses/by/4.0/) (see `LICENSE_DATA`).
+Schema artefacts and annotated data are licensed under the [Creative Commons Attribution 4.0 International License](http://creativecommons.org/licenses/by/4.0/) (see [LICENSE_DATA](LICENSE_DATA)).
 
-The pipeline source code (`src/`, `app/`, `run_all.py`) is licensed under the [MIT License](https://mit-license.org/) (see `LICENSE_CODE`).
-
-You are free to share and adapt this material for any purpose, provided appropriate attribution is given. See [LICENSE](LICENSE) for full terms.
+The pipeline source code (`src/`, `app/`, `run_all.py`) is licensed under the [MIT License](https://mit-license.org/) (see [LICENSE_CODE](LICENSE_CODE)).
 
 ---
 
